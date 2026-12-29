@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Pokéfolio · Catalogue Pokémon</title>
+  <link rel="icon" href="assets/ball.svg">
+  <script>
+    try { if (localStorage.getItem('pokefolio.theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M20 5v5h-5m5 0A8.3 8.3 0 0 0 5 7.5M4 19v-5h5m-5 0a8.3 8.3 0 0 0 15 2.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h8"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="./"><img src="assets/ball.svg" alt="" width="38" height="38">Poké<span>folio</span></a>
+    <nav>
+      <button id="catalog" aria-pressed="true"><svg><use href="#grid"/></svg>Catalogue</button>
+      <button id="mine"><svg><use href="#book"/></svg>Ma collection <b id="count">0</b></button>
+    </nav>
+    <label class="select"><svg><use href="#globe"/></svg>
+      <select id="lang" aria-label="Langue des cartes"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option></select>
+    </label>
+    <button id="theme" aria-label="Changer de thème"><svg><use href="#sun"/></svg><svg><use href="#moon"/></svg></button>
+    <button class="primary" id="refresh" aria-label="Actualiser les prix" title="Actualiser les prix Cardmarket"><svg><use href="#reload"/></svg><span>Actualiser les prix</span></button>
+  </header>
+  <div class="layout">
+    <div id="shade"></div>
+    <aside id="sidebar" aria-label="Choisir une édition">
+      <div class="sidehead"><h2>Éditions</h2><button class="mobile" id="hide" aria-label="Fermer"><svg><use href="#x"/></svg></button></div>
+      <label class="search"><svg><use href="#search"/></svg><input id="findSet" type="search" placeholder="Chercher une édition" aria-label="Chercher une édition"></label>
+      <button id="all"><svg><use href="#stack"/></svg>Toutes les éditions <small></small></button>
+      <div id="editions"></div>
+      <button class="source" id="source"><span>Prix Cardmarket · Europe</span><small id="date">Chargement…</small></button>
+    </aside>
+    <main>
+      <button class="mobile" id="showSets"><svg><use href="#stack"/></svg>Éditions</button>
+      <section id="banner" aria-label="Aperçu de la sélection">
+        <div id="series"></div><h1>Pokémon 151</h1>
+        <div id="meta"></div>
+        <div id="progress"></div>
+      </section>
+      <section id="tools" aria-label="Recherche et affichage">
+        <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Nom ou numéro de carte…" aria-label="Rechercher une carte ou un numéro"></label>
+        <label class="select" id="filterBox"><select id="filter" aria-label="Filtrer la collection"><option value="all">Toutes les cartes</option><option value="have">Possédées</option><option value="missing">Manquantes</option></select></label>
+        <label class="select"><svg><use href="#sort"/></svg><select id="sortBy" aria-label="Trier par"><option value="number">Numéro</option><option value="high">Prix décroissant</option><option value="low">Prix croissant</option><option value="name">Nom A–Z</option></select></label>
+        <div class="switch"><button id="tiles" aria-label="Grille" aria-pressed="true"><svg><use href="#grid"/></svg></button><button id="rows" aria-label="Liste" aria-pressed="false"><svg><use href="#list"/></svg></button></div>
+      </section>
+      <div id="info"></div>
+      <div id="gallery" aria-busy="true"></div>
+      <button id="more" hidden>Afficher la suite</button>
+      <noscript>Activez JavaScript pour parcourir les cartes.</noscript>
+    </main>
+  </div>
+  <dialog id="detail" aria-label="Détails de la carte">
+    <button class="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
+    <div id="cardInfo"></div>
+  </dialog>
+  <dialog id="about" aria-label="Données et prix">
+    <button class="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
+    <h2>À propos des prix</h2>
+    <p>Les cartes et les éditions proviennent de <a href="https://tcgdex.dev/fr/" target="_blank" rel="noopener">TCGdex</a>. Chaque langue possède son propre album sur ce navigateur. Un badge EN indique un visuel de remplacement.</p>
+    <p>La tendance Cardmarket en euros regroupe les langues et les états d’un même produit. Une édition japonaise peut avoir sa propre référence. Les estimations portent sur la version de base de chaque carte et excluent les cartes sans prix.</p>
+    <p>Les prix journaliers et l’historique proviennent d’une <a href="https://github.com/ZyzyThePizi/pokemon-price-data" target="_blank" rel="noopener">archive communautaire du guide Cardmarket</a>. Les moyennes sur 7 et 30 jours sont des indicateurs de vente distincts de la courbe de tendance.</p>
+    <p>Les cartes numériques Pokémon Pocket n’ont pas de cote de revente. Les données manquantes sont indiquées par un tiret.</p>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
