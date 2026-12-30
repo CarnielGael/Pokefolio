@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
   <title>Pokéfolio · Catalogue Pokémon</title>
   <link rel="icon" href="assets/ball.svg">
   <script>
     try { if (localStorage.getItem('pokefolio.theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
@@ -26,6 +28,8 @@
     <symbol id="sort" viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h8"/></symbol>
     <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 18 6M8 6h10v10"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <header>
@@ -38,7 +42,7 @@
       <select id="lang" aria-label="Langue des cartes"><option value="fr">Français</option><option value="en">English</option><option value="ja">日本語</option></select>
     </label>
     <button id="theme" aria-label="Changer de thème"><svg><use href="#sun"/></svg><svg><use href="#moon"/></svg></button>
-    <button class="primary" id="refresh" aria-label="Actualiser les prix" title="Actualiser les prix Cardmarket"><svg><use href="#reload"/></svg><span>Actualiser les prix</span></button>
+    <button class="primary" id="refresh" aria-label="Actualiser les prix" title="Recharger les derniers prix disponibles"><svg><use href="#reload"/></svg><span>Actualiser les prix</span></button>
   </header>
   <div class="layout">
     <div id="shade"></div>
@@ -54,7 +58,18 @@
       <section id="banner" aria-label="Aperçu de la sélection">
         <div id="series"></div><h1>Pokémon 151</h1>
         <div id="meta"></div>
-        <div id="progress"></div>
+        <div id="valuation" hidden></div>
+        <div class="bannerEnd">
+          <div id="progress"></div>
+          <button id="access"><svg><use href="#lock"/></svg><span>Prix par état</span></button>
+        </div>
+      </section>
+      <section id="pricing" hidden aria-label="Prix CardTrader">
+        <div><b>CardTrader</b><small id="ctDate"></small></div>
+        <div id="priceChoices">
+          <label class="select"><select id="ctGrade" aria-label="État pour les prix du catalogue"></select></label>
+          <label class="select"><select id="ctFinish" aria-label="Finition pour les prix du catalogue"><option value="S">Standard</option><option value="R">Reverse</option></select></label>
+        </div>
       </section>
       <section id="tools" aria-label="Recherche et affichage">
         <label class="search"><svg><use href="#search"/></svg><input id="query" type="search" placeholder="Nom ou numéro de carte…" aria-label="Rechercher une carte ou un numéro"></label>
@@ -70,13 +85,67 @@
   </div>
   <dialog id="detail" aria-label="Détails de la carte">
     <button class="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
-    <div id="cardInfo"></div>
+    <div id="cardInfo">
+      <div class="visual"></div>
+      <div class="facts">
+        <small id="reference"></small>
+        <h2 id="cardName"></h2><p id="artist"></p>
+        <div class="switch tabs">
+          <button id="showMarket" aria-controls="marketView">Marché</button>
+          <button id="showCopies" aria-controls="editor">Mes exemplaires <span id="quantity"></span></button>
+        </div>
+        <section id="marketView">
+          <section id="trader" hidden>
+            <div class="ctHeading"><b id="ctHeading"></b><label class="select"><select id="detailFinish" aria-label="Finition des offres"><option value="S">Standard</option><option value="R">Reverse</option></select></label></div>
+            <div id="offers"></div>
+            <small id="observed"></small>
+          </section>
+          <div class="amount">
+            <div><small>Tendance Cardmarket</small><strong></strong></div>
+            <button type="button" class="primary" id="addOne"><svg><use href="#plus"/></svg>Ajouter</button>
+          </div>
+          <div class="stats"></div>
+          <div class="history"><b>Historique Cardmarket</b><div id="ranges"><button value="7">7 j</button><button value="30">30 j</button><button value="90">90 j</button></div></div>
+          <div id="chart"></div>
+          <p class="note">La tendance et la courbe Cardmarket regroupent les langues et les états de cette référence. <a id="apiLink" target="_blank" rel="noopener">Fiche TCGdex</a></p>
+        </section>
+        <form id="editor" hidden>
+          <div class="editorTitle"><b>État et prix</b><a href="https://static.cardtrader.com/fr/guides/condition-guide.html" target="_blank" rel="noopener">Guide des états <svg><use href="#out"/></svg></a></div>
+          <div id="lots"></div>
+          <button type="button" id="another"><svg><use href="#plus"/></svg>Ajouter une ligne</button>
+          <div id="copyHint" class="note">
+            <p id="unitHint"></p>
+            <details><summary>Comparer des offres Cardmarket</summary>
+              <p>Le lien cible la langue et, si possible, la finition. Les échelles d’état des deux sites diffèrent. Vérifiez la langue et la finition, puis collez les offres dans « Prix unitaire », une par ligne (par exemple « NM 1,25 € »). Le plus bas prix de l’état choisi est proposé. Vérifiez-le avant d’enregistrer.</p>
+            </details>
+          </div>
+          <div class="summary"><b>Total</b><strong id="subtotal"></strong></div>
+          <small id="breakdown" aria-live="polite"></small>
+          <p id="saveError" role="alert"></p>
+          <button class="primary" id="save">Enregistrer</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="unlock" aria-labelledby="accessTitle">
+    <button class="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
+    <form id="unlockForm">
+      <div class="keyIcon"><svg><use href="#lock"/></svg></div>
+      <h2 id="accessTitle">Prix par état et par langue</h2>
+      <p>Consultez les offres CardTrader pour chaque version et estimez la valeur de votre collection.</p>
+      <label for="pass">Mot de passe partagé</label>
+      <input id="pass" type="password" required autocomplete="off" placeholder="Mot de passe Pokéfolio">
+      <small id="fail" role="alert"></small>
+      <button class="primary" id="enter">Déverrouiller les prix</button>
+      <small>Le déchiffrement se fait sur cet appareil. N’utilisez jamais votre jeton CardTrader ici.</small>
+    </form>
   </dialog>
   <dialog id="about" aria-label="Données et prix">
     <button class="close" aria-label="Fermer"><svg><use href="#x"/></svg></button>
     <h2>À propos des prix</h2>
     <p>Les cartes et les éditions proviennent de <a href="https://tcgdex.dev/fr/" target="_blank" rel="noopener">TCGdex</a>. Chaque langue possède son propre album sur ce navigateur. Un badge EN indique un visuel de remplacement.</p>
-    <p>La tendance Cardmarket en euros regroupe les langues et les états d’un même produit. Une édition japonaise peut avoir sa propre référence. Les estimations portent sur la version de base de chaque carte et excluent les cartes sans prix.</p>
+    <p>La tendance Cardmarket regroupe les langues et les états d’un même produit. Les prix privés CardTrader correspondent à la médiane des offres les plus basses de chaque vendeur pour une langue, un état et une finition. Ce sont des prix demandés en euros, hors livraison.</p>
+    <p>Dans Ma collection, le prix saisi prime. Une fois les prix déverrouillés, chaque exemplaire avec un état précis utilise la médiane correspondante ou reste sans prix. Les lignes « À préciser » suivent la tendance générale. Le symbole ≈ signale un total qui inclut une estimation. Les exemplaires sans prix sont comptés à part. L’actualisation conserve vos prix saisis et recharge le dernier relevé disponible. Les prix privés se verrouillent à la fermeture ou au rechargement de la page.</p>
     <p>Les prix journaliers et l’historique proviennent d’une <a href="https://github.com/ZyzyThePizi/pokemon-price-data" target="_blank" rel="noopener">archive communautaire du guide Cardmarket</a>. Les moyennes sur 7 et 30 jours sont des indicateurs de vente distincts de la courbe de tendance.</p>
     <p>Les cartes numériques Pokémon Pocket n’ont pas de cote de revente. Les données manquantes sont indiquées par un tiret.</p>
   </dialog>

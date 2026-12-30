@@ -1,0 +1,21 @@
+# Local credentials
+.env
+.env.*
+*.env
+*.env.*
+*.env~
+*.pem
+*.key
+
+# Generated prices, catalogue updates and Pages build
+/data/cardtrader.bin*
+/data/*.new.json
+/_public/
+
+# Local tools and macOS metadata
+node_modules/
+*.log
+.DS_Store
+._*
+__MACOSX/
+*.zip

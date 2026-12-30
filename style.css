@@ -128,7 +128,6 @@ dialog::backdrop{background:#17123391;backdrop-filter:blur(4px)}
 .amount strong{display:block;font-size:1.85rem;letter-spacing:-.04em;line-height:1.2}
 .step{border:1px solid var(--line);border-radius:10px;gap:5px}
 .step button{width:36px;height:37px;font-size:1.2rem;color:var(--primary)}
-.step b{min-width:20px;text-align:center}
 .stats{border-block:1px solid var(--line);padding:13px 0;gap:5px;flex-wrap:wrap}
 .stats b{display:block;font-size:.94rem}
 .history{margin:18px 0 9px;justify-content:space-between}
@@ -266,3 +265,163 @@ dialog::backdrop{background:#17123391;backdrop-filter:blur(4px)}
   .brand img{width:26px;margin-right:4px}
   #theme,#refresh{width:33px;height:34px}
 }
+
+/* Inventory and prices */
+#valuation{font-size:.84rem;margin-top:5px;text-shadow:0 1px 5px #181248}
+.caption:has(.badges){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
+.multi .caption:has(.badges),.list .caption:has(.badges){grid-template-columns:minmax(0,1fr)}
+.badges{grid-column:1/-1;color:var(--gray);font-size:.81rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gallery:not(.list) .price{margin-right:34px;overflow-wrap:anywhere}
+.tabs{margin-top:19px}
+.tabs button{flex:1;width:auto;gap:6px;white-space:nowrap}
+#quantity{font-size:.78rem;border-radius:6px;background:var(--panel);padding:1px 6px}
+#addOne{height:36px;font-size:.84rem;padding:0 13px;gap:5px}
+#addOne svg,#another svg{width:16px}
+.editorTitle,.summary,.offer,.unit,.lotTop,.lotFields{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.editorTitle{margin:19px 0 11px}
+#editor a,#another{display:inline-flex;align-items:center;gap:3px;font-size:.84rem;color:var(--primary);font-weight:680;text-decoration:none}
+#editor a:hover,#another:hover{text-decoration:underline}
+#editor a svg{width:16px;height:16px}
+.lot{padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.lot+.lot{margin-top:10px}
+.lot .select,.lot .step,.unit{height:38px;border:1px solid var(--line);background:var(--control);border-radius:9px}
+.lot .select:first-child,.lotFields>div:first-child{min-width:0;flex:1}
+.lot select{padding-inline:10px 24px;font-size:.87rem;min-width:0}
+.lot .select:after{right:9px}
+.remove{color:var(--gray);width:32px;height:34px;border-radius:8px;flex:none}
+.remove:hover{color:#ed6084;background:#e4547919}
+.remove svg{width:17px}
+.lotFields{margin-top:12px;align-items:end;gap:14px;font-size:.79rem;color:var(--gray);font-weight:600}
+.lotFields input{color:var(--ink);height:100%;font-size:.92rem;font-weight:600}
+.lotFields input:invalid,.unit:has(input:invalid),#saveError{color:#d84667}
+.lotFields input:invalid{box-shadow:inset 0 -2px currentColor}
+.unit,.lot .step{margin-top:4px}
+.unit{padding:0 11px;gap:3px;font-size:.94rem}
+.unit:focus-within,.step:focus-within{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.step input{width:50px;text-align:center;appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{appearance:none}
+.offer{margin-top:12px;flex-wrap:wrap;gap:4px}
+.offer small{font-size:.8rem;margin-left:auto}
+#another{margin-top:13px;gap:6px}
+#copyHint,.match:not(:empty){margin-top:9px}
+#copyHint details{border:0;padding:0;margin-top:6px}
+#copyHint summary{justify-content:start;color:var(--primary);font-size:.82rem;font-weight:650;padding:1px 0}
+#copyHint details p{margin-top:6px}
+.match{font-size:.8rem;color:var(--primary)}
+.match:empty{display:none}
+.summary{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+.summary strong{font-size:1.28rem;color:var(--primary);letter-spacing:-.03em}
+#breakdown{display:block;font-size:.81rem;margin:3px 0 15px}
+#save{width:100%}
+#saveError:not(:empty){margin-bottom:12px;font-size:.84rem}
+#editor.digital :is(.editorTitle,.lotTop .select,.offer,.lotFields>div:first-child,#copyHint,.summary,#breakdown){display:none}
+.digital .lotTop{float:right}
+.digital .lotFields,.digital .step{margin:0}
+.digital .lotFields>div:last-child{display:flex;align-items:center;gap:20px}
+.digital .lot,#editor.digital #save{margin-top:14px}
+@media(min-width:711px){
+  .visual .scan{position:sticky;top:calc(46dvh - 220px)}
+  .facts{padding:30px 28px 25px}
+}
+@media(max-width:835px){
+  #editor .lot{padding:11px}
+  .lot .select select{font-size:.81rem}
+  .lotTop,.lotFields{gap:7px}
+}
+@media(max-width:710px){
+  #cardInfo:has(#editor:not([hidden])) {
+    & .visual{float:left;display:block;background:none;padding:17px 13px 10px 16px}
+    & .visual .scan{width:53px}
+    & .facts>small,& h2,& #artist{margin-left:82px;overflow-wrap:anywhere}
+    & h2{font-size:1.28rem}
+    & .tabs{clear:both;margin-top:14px}
+    & #artist,& #reference{font-size:.77rem}
+    & #reference{padding-right:36px}
+  }
+  .tabs button{font-size:.85rem}
+  .editorTitle{margin:12px 0 8px}
+  .summary{padding-top:8px;margin-top:10px}
+  #breakdown{margin-bottom:10px}
+  #another{margin-top:9px}
+  .lotFields,.offer{margin-top:8px}
+  .facts{padding:17px 16px}
+  .lotFields input{font-size:1rem}
+  .step input{width:43px}
+  .lot .step button{width:33px}
+  #editor a,.offer small{font-size:.79rem}
+}
+@media(max-width:351px){
+  .tabs button{font-size:.78rem}
+  .tabs button:first-child{flex:.65}
+  .lotTop{flex-wrap:wrap}
+  .lotTop .select:has(.finish){order:3;flex:1 0 100%}
+  .lot .step{gap:0}
+  .lotFields input{font-size:.86rem}
+  .lot .step button{width:29px}
+  .facts{padding:16px 12px}
+  .lot .select select{font-size:.84rem}
+}
+
+/* Private prices */
+.bannerEnd,#pricing,#priceChoices,.ctHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bannerEnd{margin-top:14px}
+#progress{margin-top:0;flex:auto}
+#access{border-radius:20px;padding:8px 14px;background:#120d38b8;color:white;border:1px solid #ffffff50;font-size:.81rem;backdrop-filter:blur(8px)}
+#access svg{width:15px;height:15px}
+#access:hover{background:#251d56}
+#pricing{margin-top:18px}
+#pricing+#tools{margin-top:15px}
+#pricing[hidden]+#tools{margin-top:22px}
+#pricing b,.ctHeading b{color:var(--primary);font-size:.92rem}
+#ctDate{margin-left:9px}
+#pricing .select,.ctHeading .select{height:35px;border-color:var(--line)}
+#pricing select,.ctHeading select{font-size:.84rem;padding-left:11px}
+#trader{margin-top:17px}
+#trader table{width:100%;border-collapse:collapse;font-size:.84rem;text-align:right;font-variant-numeric:tabular-nums;margin:6px 0}
+#trader tr{border-bottom:1px solid var(--line)}
+#trader th,#trader td{padding:6px 4px;white-space:nowrap}
+#trader th{font-size:.76rem;font-weight:550;color:var(--gray)}
+#trader :is(th,td):first-child{text-align:left;padding-left:0}
+#trader td:last-child{font-weight:750;color:var(--primary)}
+#trader .highlight{background:var(--soft)}
+#trader .highlight td:first-child{padding-left:4px}
+#trader small,#trader p{display:block;color:var(--gray);font-size:.78rem;margin-top:8px}
+#unlock{max-width:min(94vw,416px);padding:30px}
+#unlock p,#unlock small{display:block;color:var(--gray);font-size:.87rem;margin-top:9px}
+#unlock small{font-size:.77rem;line-height:1.55}
+#unlock label{font-size:.84rem;font-weight:700;display:block;margin:23px 0 7px}
+#unlock input{background:var(--bg);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 12px;font-size:1rem}
+#unlock input:focus{border-color:var(--primary)}
+#unlock .primary{width:100%;margin:16px 0 10px}
+#unlock #fail{color:#d84667;font-size:.84rem}
+[data-theme=dark] #unlock #fail{color:#ff95ae}
+.keyIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:var(--primary);background:var(--soft);margin-bottom:16px}
+#lots .offer small{line-height:1.5}
+@media(max-width:710px){
+  #pricing{gap:7px;margin-top:12px}
+  #priceChoices{gap:7px;width:100%;flex-wrap:nowrap}
+  #priceChoices label:first-child{flex:1;min-width:0}
+  #priceChoices select{min-width:0;font-size:.81rem}
+  #access{padding:7px 10px;font-size:.76rem;gap:5px}
+  .bannerEnd{margin-top:11px;gap:5px}
+  #progress{gap:7px;font-size:.75rem}
+  #ctDate{font-size:.76rem}
+  #trader table{font-size:.79rem}
+  #trader th{font-size:.7rem}
+  .history b{font-size:.9rem}
+  #pricing[hidden]+#tools{margin-top:16px}
+}
+@media(max-width:395px){
+  #progress{max-width:100%;flex-wrap:wrap;flex:1}
+  #progress progress{width:80%}
+  #trader th,#trader td{padding:5px 2px}
+  #trader .longName{display:none}
+  .history{flex-wrap:wrap}
+}
+/* Keep the close control reachable on long cards. */
+#detail{overflow:hidden}
+#cardInfo{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+#detail .close{box-shadow:0 1px 5px #09082028}
+@media(min-width:711px){.visual{align-content:initial;align-items:start}.visual .scan{top:max(0px,calc(46dvh - 220px))}}
+@media(max-width:710px){#cardInfo{max-height:94dvh}}
+@media(max-width:480px),(min-width:711px) and (max-width:825px){#trader .longName{display:none}}
